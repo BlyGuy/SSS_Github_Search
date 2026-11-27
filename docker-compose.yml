@@ -1,0 +1,15 @@
+services:
+  mysql_restoring0day:
+    image: mysql:8.0
+    container_name: mysql_restoring0day
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${SQL_DATABASE}
+      MYSQL_USER: ${SQL_USERNAME}
+      MYSQL_PASSWORD: ${SQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${SQL_ROOT_PASSWORD}
+    ports:
+      - "3309:3306"
+    volumes:
+      - ./database/mysql:/var/lib/mysql
+
