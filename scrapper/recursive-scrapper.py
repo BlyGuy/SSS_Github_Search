@@ -5,6 +5,7 @@ import os
 import random
 import re
 import time
+from itertools import product
 
 import dotenv
 import nltk
@@ -12,7 +13,12 @@ import requests
 import utils.database as db
 from nltk.tokenize import RegexpTokenizer
 from sklearn.feature_extraction.text import TfidfVectorizer
-from utils.enums import *
+from utils.enums import (
+    STEP_CLONING,
+    STEP_CLONED,
+    PAUSED_CLONE_FS_SAVE_FAILED,
+    PAUSED_HTTP_CLONE_FAILED,
+)
 from utils.tools import gh_url_to_raw
 
 # Ensure that NLTK tokens are downloaded
@@ -34,40 +40,81 @@ COUNT_OF_RANDOM_WORDS = 1
 PAGE_SIZE = 100
 MAX_PAGES = 10
 ALLOW_DUPLICATE_WORDS = False
-MIN_GITHUB_STARS = int(os.getenv("MIN_GITHUB_STARS", 200))
-#BASE_QUERY = '"->exec(" "->prepare("'
+MIN_GITHUB_STARS = int(os.getenv("MIN_GITHUB_STARS", "200"))
+# BASE_QUERY = '"->exec(" "->prepare("'
+# BASE_QUERY = "mysqli_query _GET"
+# BASE_QUERY = "/mysqli_query|mysql_query|pg_query|sqlite_query|sqlsrv_query|odbc_exec|oci_parse|PDO->query|PDO->exec/ /_GET|_POST|_REQUEST/"
+# QUERY_INTERFACES = [
+#     "mysqli_query","mysql_query","pg_query","sqlite_query","sqlsrv_query","odbc_exec","oci_parse","PDO->query","PDO->exec"
+# ]
+# USER_INPUT_TYPES = [
+#     "_GET", "_POST", "_REQUEST", "_COOKIE"
+# ]
+# BASE_QUERIES = [
+#     ' '.join(combination) for combination in product(QUERY_INTERFACES, USER_INPUT_TYPES)
+# ]
+BASE_QUERY = "query _REQUEST"
 
-BASE_QUERY="mysqli_query _GET"
 
 _STRING_OR_COMMENT = re.compile(
-    r'''("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')'''   # group 1: string literals (kept)
-    r'''|(/\*.*?\*/|//[^\n]*|\#[^\n]*)''',          # group 2: comments (removed)
+    r"""("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')"""  # group 1: string literals (kept)
+    r"""|(/\*.*?\*/|//[^\n]*|\#[^\n]*)""",  # group 2: comments (removed)
     re.DOTALL,
 )
 _PHP_TAGS = re.compile(r"<\?php|<\?=|\?>", re.IGNORECASE)
 _DOC_LINES = re.compile(r"^\s*\*.*$", re.MULTILINE)  # leftover " * ..." docblock lines
 
 PHP_STOP = {
-    "if", "else", "elseif", "and", "or", "return", "this", "function", "public",
-    "private", "protected", "protect", "class", "echo", "array", "php", "new",
-    "foreach", "while", "for", "as", "true", "false", "null", "var",
+    "if",
+    "else",
+    "elseif",
+    "and",
+    "or",
+    "return",
+    "this",
+    "function",
+    "public",
+    "private",
+    "protected",
+    "protect",
+    "class",
+    "echo",
+    "array",
+    "php",
+    "new",
+    "foreach",
+    "while",
+    "for",
+    "as",
+    "true",
+    "false",
+    "null",
+    "var",
 }
 
 _tokenizer = RegexpTokenizer(r"\w+")
 
+
 def tokenize_code(content):
+    """Custom PHP term tokenizer for use with `TfidfVectorizer`"""
     content = _STRING_OR_COMMENT.sub(lambda m: m.group(1) or " ", content)
     content = _DOC_LINES.sub(" ", content)
     content = _PHP_TAGS.sub(" ", content)
     tokens = [t.lower() for t in _tokenizer.tokenize(content)]
     return [t for t in tokens if not t.isdigit() and t not in PHP_STOP]
 
+
 def compute_tfidf(directory_path, lang):
-    """
-    Compute the TF/IDF for files in the given directory and return a sorted list of tuples (term, score).
-    """
-    # Initialize a TfidfVectorizer with the custom tokenizer and binary=True to focus on presence/absence of words
-    vectorizer = TfidfVectorizer(tokenizer=tokenize_code, token_pattern=None, lowercase=True, binary=True, max_df=0.5)
+    """Return TF/IDF for files in `directory_path`, a sorted list of (term, score) tuples"""
+    # Initialize a TfidfVectorizer with the custom tokenizer
+    # and binary=True to focus on presence/absence of words
+    vectorizer = TfidfVectorizer(
+        tokenizer=tokenize_code,
+        token_pattern=None,
+        lowercase=True,
+        binary=True,
+        max_df=0.5,
+    )
 
     # Initialize an empty list to store the contents of each file
     file_contents = []
@@ -78,7 +125,6 @@ def compute_tfidf(directory_path, lang):
         if os.path.isfile(filepath):
             with open(filepath, "r", encoding="utf-8", errors="ignore") as file:
                 file_contents.append(file.read())
-
 
     # Fit the TF/IDF model
     tfidf_matrix = vectorizer.fit_transform(file_contents)
@@ -136,9 +182,9 @@ def search_code(query, lang, page, items):
             if len(next_link) == 0:
                 # Reached last page
                 return
-            print(f"Going deeper ...")
+            print("Going deeper ...")
             search_code(query, lang, page + 1, items)
-    except Exception as e:
+    except Exception:
         print("Corner case rate limit, retrying in 60s")
         time.sleep(60)
         return search_code(query, lang, page, items)
@@ -154,8 +200,9 @@ def find_repos(lang, last_query, keyword_index, keywords):
         return []
 
     if len(items) == (PAGE_SIZE * MAX_PAGES):
-        # This keyword still has more results that we didn't catch. Keep this keyword, and include
-        # more unique words to access unseen samples, until we can reach 95% of the remaining samples
+        # This keyword still has more results that we didn't catch.
+        # Keep this keyword, and include more unique words to access unseen samples,
+        # until we can reach 95% of the remaining samples
         # Here, we add current keyword to ours, and add index, so it'll go inside it nested.
         while True:
             # Prevent duplicate queries
@@ -263,11 +310,10 @@ def pass_to_db(repo):
         )
         download_file(download_url, filename, pending_project_id)
 
-def main_wip():
+
+def main():
     read_state()
-    LANGS = [
-        ("php", "php")
-    ]
+    LANGS = [("php", "php")]
 
     next_query = BASE_QUERY
 
@@ -282,14 +328,12 @@ def main_wip():
             try:
                 print(f"Next query: `{next_query}`")
                 items = find_repos(lang, f"{BASE_QUERY} {keywords[i][0]}", i, keywords)
-                found = {}
                 for item in items:
-                    found[item["repository"]["full_name"]] = item
-                for r in found:
-                    if r not in REPOS:
-                        REPOS.append(r)
-                        REPO_DETAILS[r] = found[r]
-                        pass_to_db(r)
+                    key = item["repository"]["full_name"]
+                    if key not in REPOS:
+                        REPOS.append(key)
+                        REPO_DETAILS[key] = item
+                        pass_to_db(key)
                 print(f"Count of found repositories: {len(REPOS)}")
                 save_state()
             except Exception as e:
@@ -300,4 +344,4 @@ if __name__ == "__main__":
     keywords = compute_tfidf("downloads", "php")
     for term, score in keywords[:30]:
         print(f"{term:<25}{score:.2f}")
-    main_wip()
+    main()

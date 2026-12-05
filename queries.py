@@ -1,16 +1,15 @@
-import psycopg
 import os
 import ast
+import re
+from collections import Counter
+
+import psycopg
 
 conn = psycopg.connect(
-    host="localhost",
-    port=5432,
-    dbname="morefixes",
-    user="morefixes_user",
-    password="123"
+    host="localhost", port=5432, dbname="MoreFixes", user="postgres", password="123"
 )
 
-folder = "./methods"
+folder = "./downloads"
 os.makedirs(folder, exist_ok=True)
 
 with conn.cursor() as cur:
@@ -40,7 +39,7 @@ with conn.cursor() as cur:
     )
     cur.execute(most_common_lang_query)
     # MOST ARE IN PHP
-    
+
     print(cur.fetchall())
     code_patterns = (
         "SELECT mc.method_change_id, mc.name, mc.code "
@@ -52,8 +51,11 @@ with conn.cursor() as cur:
         "AND fc.programming_language = 'PHP' "
         "AND mc.before_change = 'True' "
         "AND filename LIKE '%.php' "
+        "AND f.score >= 65"
     )
     cur.execute(code_patterns)
+
+    # make method map
     count = 0
     method_map = {}
     method_ids = []
@@ -63,7 +65,6 @@ with conn.cursor() as cur:
         method_ids.append(method_id)
         count += 1
 
-
     find_diffs = (
         "SELECT DISTINCT fc.file_change_id, fc.diff_parsed "
         "FROM file_change fc "
@@ -72,6 +73,7 @@ with conn.cursor() as cur:
         "WHERE c.cwe_id = 'CWE-89' "
         "AND fc.programming_language = 'PHP' "
         "AND fc.diff_parsed IS NOT NULL "
+        "AND f.score >= 65"
     )
 
     cur.execute(find_diffs)
@@ -84,4 +86,81 @@ with conn.cursor() as cur:
         count += 1
 
     print(f"Wrote {count} methods to {folder}")
+
+    # ----------
+
+    SQL_SINKS = {
+        "mysqli_query": r"\bmysqli_query\s*\(",
+        "mysql_query": r"\bmysql_query\s*\(",
+        "pg_query": r"\bpg_query\s*\(",
+        "sqlite_query": r"\bsqlite_query\s*\(",
+        "sqlsrv_query": r"\bsqlsrv_query\s*\(",
+        "odbc_exec": r"\bodbc_exec\s*\(",
+        "oci_parse": r"\boci_parse\s*\(",
+        "query": r"->\s*query\s*\(",
+        "exec": r"->\s*exec\s*\(",
+        "prepare": r"->\s*prepare\s*\(",
+        "multi_query": r"->\s*multi_query\s*\(",
+        "real_query": r"->\s*real_query\s*\(",
+    }
+
+    INPUT_SOURCES = {
+        "_GET": r"\$_GET\b",
+        "_POST": r"\$_POST\b",
+        "_REQUEST": r"\$_REQUEST\b",
+        "_COOKIE": r"\$_COOKIE\b",
+        "filter_input_GET": r"\bfilter_input\s*\(\s*INPUT_GET\b",
+        "filter_input_POST": r"\bfilter_input\s*\(\s*INPUT_POST\b",
+    }
+
+    pattern_counts = Counter()
+    sink_counts = Counter()
+    input_counts = Counter()
+
+    for code in method_map.values():
+        if not code:
+            continue
+
+        sinks = {
+            name
+            for name, pattern in SQL_SINKS.items()
+            if re.search(pattern, code, re.IGNORECASE)
+        }
+
+        inputs = {
+            name
+            for name, pattern in INPUT_SOURCES.items()
+            if re.search(pattern, code, re.IGNORECASE)
+        }
+
+        sink_counts.update(sinks)
+        input_counts.update(inputs)
+
+        # Count each combination at most once per method.
+        pattern_counts.update((sink, source) for sink in sinks for source in inputs)
+
+    print("\nMost common SQL sinks:")
+    for name, count in sink_counts.most_common():
+        print(f"{name:<20} {count}")
+
+    print("\nMost common input sources:")
+    for name, count in input_counts.most_common():
+        print(f"{name:<20} {count}")
+
+    print("\nMost common sink/input combinations:")
+    for (sink, source), count in pattern_counts.most_common(15):
+        print(f"{sink:<20} {source:<20} {count}")
+
+    if not pattern_counts:
+        raise RuntimeError("No SQL sink/input combinations found.")
+
+    # Select the most common combination.
+    (best_sink, best_input), best_count = pattern_counts.most_common(1)[0]
+
+    base_query = f'language:php "{best_sink}" {best_input}'
+
+    print(f"\nSelected BASE_QUERY: {base_query}")
+    print(f"Supporting methods: {best_count}")
+
+
 conn.close()
