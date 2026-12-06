@@ -45,13 +45,12 @@ MIN_GITHUB_STARS = int(os.getenv("MIN_GITHUB_STARS", "200"))
 # BASE_QUERY = "mysqli_query _GET"
 # BASE_QUERY = "query _REQUEST"
 BASE_QUERIES = [
-    # "query _REQUEST",
+    "query _REQUEST",
     "query _POST",
     "query _GET",
     "prepare _REQUEST",
     "prepare _GET",
     "prepare _POST",
-    "query _REQUEST",
 ]
 
 
@@ -167,13 +166,23 @@ def search_code(query, lang, page, items):
     params = {"q": f"language:{lang} {query}", "per_page": PAGE_SIZE, "page": page}
     response = requests.get(SEARCH_API_URL, headers=HEADERS, params=params, timeout=10)
     try:
-        response_json = response.json()
-        items_present = "items" in response_json
-        if items_present:
-            items += response_json["items"]
+        response_dict = response.json()
         
+        # check for new rate-limit API text method
+        if "message" in response_dict and response_dict["message"].startswith("try again in "):
+            proposed_sleep_time = float(
+                response_dict["message"].removeprefix("try again in ").removesuffix("s")
+            ) + 2
+            header_sleep_time = get_rate_limit_reset_time(response.headers) - time.time() + 2  # Adding 2 seconds buffer
+            sleep_time = max(proposed_sleep_time, header_sleep_time)
+            print(f"Chill... waiting rate-limit: {sleep_time}")
+            time.sleep(sleep_time)
+            return search_code(query, lang, page, items)
+        
+        items += response.json()["items"]
+
         rate_limit_remaining = get_rate_limit_remaining(response.headers)
-        if rate_limit_remaining <= 1 or not items_present:
+        if rate_limit_remaining <= 1:
             reset_time = get_rate_limit_reset_time(response.headers)
             sleep_time = reset_time - time.time() + 2  # Adding 2 seconds buffer
             print(f"Chill... waiting rate-limit: {sleep_time}")
@@ -183,7 +192,7 @@ def search_code(query, lang, page, items):
             links = response.headers["Link"].split(", ")
             next_link = [link for link in links if 'rel="next"' in link]
             if len(next_link) == 0:
-                # Reached last page
+                print("Reached last page")
                 return
             print("Going deeper ...")
             search_code(query, lang, page + 1, items)
@@ -323,17 +332,18 @@ def main():
             # compute and print keywords
             keywords = compute_tfidf("./downloads", extension, next_query)
             for term, score in keywords[:30]:
-                    print(f"{term:<25}{score:.2f}")
-            
-            keywords = keywords[::-1]
-            keywords = list(filter(lambda x: x[1] >= 0.401, keywords))
-            print(keywords)
+                print(f"{term:<25}{score:.2f}")
+
+            # keywords = keywords[::-1] #start from least likely keyword lol
+            keywords = list(filter(lambda x: x[1] >= 20, keywords))
             print(len(keywords))
             for i, keyword in enumerate(keywords):
                 print(keyword, i)
                 try:
                     print(f"Next query: `{next_query}`")
-                    items = find_repos(lang, f"{next_query} {keywords[i][0]}", i, keywords)
+                    items = find_repos(
+                        lang, f"{next_query} {keywords[i][0]}", i, keywords
+                    )
                     for item in items:
                         key = item["repository"]["full_name"]
                         if key not in REPOS:
