@@ -43,17 +43,16 @@ ALLOW_DUPLICATE_WORDS = False
 MIN_GITHUB_STARS = int(os.getenv("MIN_GITHUB_STARS", "200"))
 # BASE_QUERY = '"->exec(" "->prepare("'
 # BASE_QUERY = "mysqli_query _GET"
-# BASE_QUERY = "/mysqli_query|mysql_query|pg_query|sqlite_query|sqlsrv_query|odbc_exec|oci_parse|PDO->query|PDO->exec/ /_GET|_POST|_REQUEST/"
-# QUERY_INTERFACES = [
-#     "mysqli_query","mysql_query","pg_query","sqlite_query","sqlsrv_query","odbc_exec","oci_parse","PDO->query","PDO->exec"
-# ]
-# USER_INPUT_TYPES = [
-#     "_GET", "_POST", "_REQUEST", "_COOKIE"
-# ]
-# BASE_QUERIES = [
-#     ' '.join(combination) for combination in product(QUERY_INTERFACES, USER_INPUT_TYPES)
-# ]
-BASE_QUERY = "query _REQUEST"
+# BASE_QUERY = "query _REQUEST"
+BASE_QUERIES = [
+    # "query _REQUEST",
+    "query _POST",
+    "query _GET",
+    "prepare _REQUEST",
+    "prepare _GET",
+    "prepare _POST",
+    "query _REQUEST",
+]
 
 
 _STRING_OR_COMMENT = re.compile(
@@ -104,7 +103,7 @@ def tokenize_code(content):
     return [t for t in tokens if not t.isdigit() and t not in PHP_STOP]
 
 
-def compute_tfidf(directory_path, lang):
+def compute_tfidf(directory_path, lang, base_query):
     """Return TF/IDF for files in `directory_path`, a sorted list of (term, score) tuples"""
     # Initialize a TfidfVectorizer with the custom tokenizer
     # and binary=True to focus on presence/absence of words
@@ -138,7 +137,7 @@ def compute_tfidf(directory_path, lang):
 
     # Sort the items with the highest scores first
     sorted_scores = sorted(scores, key=lambda x: x[1], reverse=True)
-    base_query_terms = BASE_QUERY.lower().split(" ")
+    base_query_terms = base_query.lower().split(" ")
     return list(
         filter(lambda item: item[0].lower() not in base_query_terms, sorted_scores)
     )
@@ -168,9 +167,13 @@ def search_code(query, lang, page, items):
     params = {"q": f"language:{lang} {query}", "per_page": PAGE_SIZE, "page": page}
     response = requests.get(SEARCH_API_URL, headers=HEADERS, params=params, timeout=10)
     try:
-        items += response.json()["items"]
+        response_json = response.json()
+        items_present = "items" in response_json
+        if items_present:
+            items += response_json["items"]
+        
         rate_limit_remaining = get_rate_limit_remaining(response.headers)
-        if rate_limit_remaining <= 1:
+        if rate_limit_remaining <= 1 or not items_present:
             reset_time = get_rate_limit_reset_time(response.headers)
             sleep_time = reset_time - time.time() + 2  # Adding 2 seconds buffer
             print(f"Chill... waiting rate-limit: {sleep_time}")
@@ -184,8 +187,8 @@ def search_code(query, lang, page, items):
                 return
             print("Going deeper ...")
             search_code(query, lang, page + 1, items)
-    except Exception:
-        print("Corner case rate limit, retrying in 60s")
+    except Exception as e:
+        print(f"Corner case rate limit {e}, retrying in 60s")
         time.sleep(60)
         return search_code(query, lang, page, items)
 
@@ -220,7 +223,7 @@ def find_repos(lang, last_query, keyword_index, keywords):
     return items
 
 
-def get_next_query():
+def get_next_query(base_query):
     words = {}
     for _ in range(5):
         repo = REPO_DETAILS[random.choice(REPOS)]
@@ -245,7 +248,7 @@ def get_next_query():
         if ALLOW_DUPLICATE_WORDS or w not in TRIED_WORDS:
             new_query.append(w)
             TRIED_WORDS.append(w)
-    return f"{BASE_QUERY} {' '.join(new_query)}"
+    return f"{base_query} {' '.join(new_query)}"
 
 
 def save_state():
@@ -315,33 +318,32 @@ def main():
     read_state()
     LANGS = [("php", "php")]
 
-    next_query = BASE_QUERY
-
-    for lang, extension in LANGS:
-        # compute and print keywords
-        keywords = compute_tfidf("./downloads", extension)
-        for term, score in keywords[:30]:
-                print(f"{term:<25}{score:.2f}")
-        
-        keywords = keywords[::-1]
-        keywords = list(filter(lambda x: x[1] >= 0.401, keywords))
-        print(keywords)
-        print(len(keywords))
-        for i, keyword in enumerate(keywords):
-            print(keyword, i)
-            try:
-                print(f"Next query: `{next_query}`")
-                items = find_repos(lang, f"{BASE_QUERY} {keywords[i][0]}", i, keywords)
-                for item in items:
-                    key = item["repository"]["full_name"]
-                    if key not in REPOS:
-                        REPOS.append(key)
-                        REPO_DETAILS[key] = item
-                        pass_to_db(key)
-                print(f"Count of found repositories: {len(REPOS)}")
-                save_state()
-            except Exception as e:
-                print(e)
+    for next_query in BASE_QUERIES:
+        for lang, extension in LANGS:
+            # compute and print keywords
+            keywords = compute_tfidf("./downloads", extension, next_query)
+            for term, score in keywords[:30]:
+                    print(f"{term:<25}{score:.2f}")
+            
+            keywords = keywords[::-1]
+            keywords = list(filter(lambda x: x[1] >= 0.401, keywords))
+            print(keywords)
+            print(len(keywords))
+            for i, keyword in enumerate(keywords):
+                print(keyword, i)
+                try:
+                    print(f"Next query: `{next_query}`")
+                    items = find_repos(lang, f"{next_query} {keywords[i][0]}", i, keywords)
+                    for item in items:
+                        key = item["repository"]["full_name"]
+                        if key not in REPOS:
+                            REPOS.append(key)
+                            REPO_DETAILS[key] = item
+                            pass_to_db(key)
+                    print(f"Count of found repositories: {len(REPOS)}")
+                    save_state()
+                except Exception as e:
+                    print(e)
 
 
 if __name__ == "__main__":
