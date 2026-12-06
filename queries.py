@@ -95,7 +95,7 @@ with conn.cursor() as cur:
         print(f"Wrote {count} methods to {folder}")
 
     # Finding a good base query
-    SQL_SINKS = {
+    SQL_INTERFACES = {
         "mysqli_query": r"\bmysqli_query\s*\(",
         "mysql_query": r"\bmysql_query\s*\(",
         "pg_query": r"\bpg_query\s*\(",
@@ -125,9 +125,9 @@ with conn.cursor() as cur:
         if not code:
             continue
 
-        sinks = {
+        interfaces = {
             name
-            for name, pattern in SQL_SINKS.items()
+            for name, pattern in SQL_INTERFACES.items()
             if re.search(pattern, code, re.IGNORECASE)
         }
         inputs = {
@@ -136,13 +136,13 @@ with conn.cursor() as cur:
             if re.search(pattern, code, re.IGNORECASE)
         }
 
-        sink_counts.update(sinks)
+        sink_counts.update(interfaces)
         input_counts.update(inputs)
 
         # Count each combination at most once per method.
-        pattern_counts.update((sink, source) for sink in sinks for source in inputs)
+        pattern_counts.update((interface, source) for interface in interfaces for source in inputs)
 
-    print("\nMost common SQL sinks:")
+    print("\nMost common SQL interfaces:")
     for name, count in sink_counts.most_common():
         print(f"{name:<20} {count}")
 
@@ -150,12 +150,12 @@ with conn.cursor() as cur:
     for name, count in input_counts.most_common():
         print(f"{name:<20} {count}")
 
-    print("Most common sink/input combinations:")
-    for (sink, source), count in pattern_counts.most_common(15):
-        print(f"{sink:<20} {source:<20} {count}")
+    print("Most common interface/input combinations:")
+    for (interface, source), count in pattern_counts.most_common(15):
+        print(f"{interface:<20} {source:<20} {count}")
 
     if not pattern_counts:
-        raise RuntimeError("No SQL sink/input combinations found.")
+        raise RuntimeError("No SQL interface/input combinations found.")
 
     # Select the most common combination.
     (best_sink, best_input), best_count = pattern_counts.most_common(1)[0]

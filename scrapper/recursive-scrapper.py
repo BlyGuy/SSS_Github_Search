@@ -194,11 +194,8 @@ def search_code(query, lang, page, items):
         
         # check for new rate-limit API text method
         if "message" in response_dict and response_dict["message"].startswith("try again in "):
-            proposed_sleep_time = float(
-                response_dict["message"].removeprefix("try again in ").removesuffix("s").removesuffix("m")
-            ) + 2
-            header_sleep_time = get_rate_limit_reset_time(response.headers) - time.time() + 2  # Adding 2 seconds buffer
-            sleep_time = max(proposed_sleep_time, header_sleep_time)
+            sleep_time = get_rate_limit_reset_time(response.headers) - time.time() + 2  # Adding 2 seconds buffer
+            sleep_time = max(sleep_time, 2)
             print(f"Chill... waiting rate-limit: {sleep_time}")
             time.sleep(sleep_time)
             return search_code(query, lang, page, items)
@@ -357,8 +354,8 @@ def main():
             for term, score in keywords[:30]:
                 print(f"{term:<25}{score:.2f}")
 
-            # keywords = keywords[::-1] #start from least likely keyword lol
-            keywords = list(filter(lambda x: x[1] >= 77, keywords))
+            keywords = keywords[::-1] #start from least likely keyword lol
+            keywords = list(filter(lambda x: x[1] >= 0.04, keywords))
             print(len(keywords))
             for i, keyword in enumerate(keywords):
                 print(keyword, i)

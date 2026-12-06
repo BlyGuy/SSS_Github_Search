@@ -25,9 +25,7 @@ Pushed:  None   Scanned: 2026-12-06 07:22:19
   - line 152: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
-[202] https://github.com/SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-  - line 457: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted intPiwigo/Piwigo  (3890 stars)
+[202] https://github.com/Piwigo/Piwigo  (3890 stars)
 File:    https://raw.githubusercontent.com/Piwigo/Piwigo/HEAD/include/ws_functions/pwg.images.php
 Local:   Piwigo_Piwigo-pwg.images.php
 Pushed:  None   Scanned: 2026-12-06 00:02:02
@@ -261,6 +259,43 @@ Pushed:  None   Scanned: 2026-12-05 23:34:14
   - line 916: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
+[1032] https://github.com/Aabyss-Team/WebShell  (578 stars)
+File:    https://raw.githubusercontent.com/Aabyss-Team/WebShell/HEAD/PHP WebShell/webshell.php
+Local:   Aabyss-Team_WebShell-webshell.php
+Pushed:  None   Scanned: 2026-12-06 15:19:02
+  - line 470: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 516: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 649: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 974: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 978: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 990: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1117: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1128: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1138: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1140: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1146: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1148: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1164: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1185: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1202: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1226: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+================================================================================
 [499] https://github.com/dotcppfile/DAws  (577 stars)
 File:    https://raw.githubusercontent.com/dotcppfile/DAws/HEAD/DAws.php
 Local:   dotcppfile_DAws-DAws.php
@@ -290,6 +325,13 @@ Pushed:  None   Scanned: 2026-12-06 00:01:19
   - line 2693: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
+[1074] https://github.com/sqlsec/ssrf-vuls  (428 stars)
+File:    https://raw.githubusercontent.com/sqlsec/ssrf-vuls/HEAD/172.72.23.23-SQLI/phpMyAdmin/libraries/classes/InsertEdit.php
+Local:   sqlsec_ssrf-vuls-InsertEdit.php
+Pushed:  None   Scanned: 2026-12-06 19:01:21
+  - line 2802: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+================================================================================
 [542] https://github.com/breakthenet/HackMe-SQL-Injection-Challenges  (417 stars)
 File:    https://raw.githubusercontent.com/breakthenet/HackMe-SQL-Injection-Challenges/HEAD/preferences.php
 Local:   breakthenet_HackMe-SQL-Injection-Challenges-preferences.php
@@ -299,13 +341,6 @@ Pushed:  None   Scanned: 2026-12-06 02:50:21
   - line 193: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
   - line 245: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-================================================================================
-[404] https://github.com/FOSSASIA-Web/angel-temp  (395 stars)
-File:    https://raw.githubusercontent.com/FOSSASIA-Web/angel-temp/HEAD/includes/pages/admin_shifts.php
-Local:   FOSSASIA-Web_angel-temp-admin_shifts.php
-Pushed:  None   Scanned: 2026-12-06 00:53:17
-  - line 159: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
 [180] https://github.com/tutorial0/WebShell  (395 stars)
@@ -319,6 +354,13 @@ Pushed:  None   Scanned: 2026-12-05 23:56:50
   - line 1116: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
   - line 1862: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+================================================================================
+[404] https://github.com/FOSSASIA-Web/angel-temp  (395 stars)
+File:    https://raw.githubusercontent.com/FOSSASIA-Web/angel-temp/HEAD/includes/pages/admin_shifts.php
+Local:   FOSSASIA-Web_angel-temp-admin_shifts.php
+Pushed:  None   Scanned: 2026-12-06 00:53:17
+  - line 159: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
 [170] https://github.com/OS4ED/openSIS-Classic  (355 stars)
@@ -355,6 +397,15 @@ File:    https://raw.githubusercontent.com/Automattic/co-authors-plus/HEAD/php/c
 Local:   Automattic_co-authors-plus-class-coauthors-plus.php
 Pushed:  None   Scanned: 2026-12-05 23:52:46
   - line 2883: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+================================================================================
+[1024] https://github.com/osalabs/phpminiadmin  (323 stars)
+File:    https://raw.githubusercontent.com/osalabs/phpminiadmin/HEAD/phpminiadmin.php
+Local:   osalabs_phpminiadmin-phpminiadmin.php
+Pushed:  None   Scanned: 2026-12-06 15:18:48
+  - line 145: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1086: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
 [294] https://github.com/binarymaster/3WiFi  (314 stars)
@@ -457,6 +508,15 @@ Pushed:  None   Scanned: 2026-12-06 00:01:22
   - line 2691: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
+[1022] https://github.com/Jackysi/advancedtomato  (279 stars)
+File:    https://raw.githubusercontent.com/Jackysi/advancedtomato/HEAD/release/src/router/www/adminer.php
+Local:   Jackysi_advancedtomato-adminer.php
+Pushed:  None   Scanned: 2026-12-06 15:18:44
+  - line 623: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 623: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+================================================================================
 [800] https://github.com/skyblueee/sqli-labs-php7  (247 stars)
 File:    https://raw.githubusercontent.com/skyblueee/sqli-labs-php7/HEAD/Less-58/index.php
 Local:   skyblueee_sqli-labs-php7-index.php
@@ -475,6 +535,13 @@ Pushed:  None   Scanned: 2026-12-06 05:59:55
   - line 447: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
   - line 497: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+================================================================================
+[886] https://github.com/mdsimpson/contact-form-7-to-database-extension  (232 stars)
+File:    https://raw.githubusercontent.com/mdsimpson/contact-form-7-to-database-extension/HEAD/CF7DBPlugin.php
+Local:   mdsimpson_contact-form-7-to-database-extension-CF7DBPlugin.php
+Pushed:  None   Scanned: 2026-12-06 09:33:47
+  - line 659: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
 [30] https://github.com/ectouch/ectouch  (232 stars)
@@ -500,13 +567,6 @@ Pushed:  None   Scanned: 2026-12-05 23:41:03
   - line 571: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
   - line 579: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-================================================================================
-[886] https://github.com/mdsimpson/contact-form-7-to-database-extension  (232 stars)
-File:    https://raw.githubusercontent.com/mdsimpson/contact-form-7-to-database-extension/HEAD/CF7DBPlugin.php
-Local:   mdsimpson_contact-form-7-to-database-extension-CF7DBPlugin.php
-Pushed:  None   Scanned: 2026-12-06 09:33:47
-  - line 659: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
 [450] https://github.com/fuhei/pentest-tools  (215 stars)
@@ -663,6 +723,27 @@ Pushed:  None   Scanned: 2026-12-06 02:40:09
   - line 2406: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
+[700] https://github.com/udoless/phpbeginner_gmanage  (172 stars)
+File:    https://raw.githubusercontent.com/udoless/phpbeginner_gmanage/HEAD/stu_data_edit.php
+Local:   udoless_phpbeginner_gmanage-stu_data_edit.php
+Pushed:  None   Scanned: 2026-12-06 05:57:11
+  - line 14: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 48: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 49: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 60: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 63: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 75: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 94: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 95: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+================================================================================
 [35] https://github.com/Kliqqi-CMS/Kliqqi-CMS  (172 stars)
 File:    https://raw.githubusercontent.com/Kliqqi-CMS/Kliqqi-CMS/HEAD/login.php
 Local:   Kliqqi-CMS_Kliqqi-CMS-login.php
@@ -686,27 +767,6 @@ Pushed:  None   Scanned: 2026-12-05 23:41:15
   - line 180: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
   - line 194: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-================================================================================
-[700] https://github.com/udoless/phpbeginner_gmanage  (172 stars)
-File:    https://raw.githubusercontent.com/udoless/phpbeginner_gmanage/HEAD/stu_data_edit.php
-Local:   udoless_phpbeginner_gmanage-stu_data_edit.php
-Pushed:  None   Scanned: 2026-12-06 05:57:11
-  - line 14: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-  - line 48: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-  - line 49: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-  - line 60: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-  - line 63: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-  - line 75: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-  - line 94: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-  - line 95: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
 [794] https://github.com/NanoTurtle1145/root-my-s24  (170 stars)
@@ -754,18 +814,18 @@ Pushed:  None   Scanned: 2026-12-06 05:06:35
   - line 950: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
+[1028] https://github.com/EwingYangs/weixin-order  (157 stars)
+File:    https://raw.githubusercontent.com/EwingYangs/weixin-order/HEAD/web/phpmyadmin/db_create.php
+Local:   EwingYangs_weixin-order-db_create.php
+Pushed:  None   Scanned: 2026-12-06 15:18:51
+  - line 28: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+================================================================================
 [547] https://github.com/robbraxman/braxme  (151 stars)
 File:    https://raw.githubusercontent.com/robbraxman/braxme/HEAD/prod/photolib.php
 Local:   robbraxman_braxme-photolib.php
 Pushed:  None   Scanned: 2026-12-06 02:50:38
   - line 346: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-================================================================================
-[285] https://github.com/yeuxuan/ccproxy_kami  (151 stars)
-File:    https://raw.githubusercontent.com/yeuxuan/ccproxy_kami/HEAD/api/cpproxy.php
-Local:   yeuxuan_ccproxy_kami-cpproxy.php
-Pushed:  None   Scanned: 2026-12-06 00:28:23
-  - line 389: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
 [847] https://github.com/sivann/itdb  (151 stars)
@@ -777,6 +837,20 @@ Pushed:  None   Scanned: 2026-12-06 08:46:09
   - line 74: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
   - line 92: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+================================================================================
+[285] https://github.com/yeuxuan/ccproxy_kami  (151 stars)
+File:    https://raw.githubusercontent.com/yeuxuan/ccproxy_kami/HEAD/api/cpproxy.php
+Local:   yeuxuan_ccproxy_kami-cpproxy.php
+Pushed:  None   Scanned: 2026-12-06 00:28:23
+  - line 389: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+================================================================================
+[654] https://github.com/Newcomer1989/TSN-Ranksystem  (150 stars)
+File:    https://raw.githubusercontent.com/Newcomer1989/TSN-Ranksystem/HEAD/webinterface/msg.php
+Local:   Newcomer1989_TSN-Ranksystem-msg.php
+Pushed:  None   Scanned: 2026-12-06 04:50:24
+  - line 24: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
 [368] https://github.com/My-Little-Forum/mylittleforum  (150 stars)
@@ -820,13 +894,6 @@ Pushed:  None   Scanned: 2026-12-06 00:39:05
   - line 654: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
-[654] https://github.com/Newcomer1989/TSN-Ranksystem  (150 stars)
-File:    https://raw.githubusercontent.com/Newcomer1989/TSN-Ranksystem/HEAD/webinterface/msg.php
-Local:   Newcomer1989_TSN-Ranksystem-msg.php
-Pushed:  None   Scanned: 2026-12-06 04:50:24
-  - line 24: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-================================================================================
 [706] https://github.com/Jackysi/advancedtomato-gui  (144 stars)
 File:    https://raw.githubusercontent.com/Jackysi/advancedtomato-gui/HEAD/adminer.php
 Local:   Jackysi_advancedtomato-gui-adminer.php
@@ -843,6 +910,15 @@ Pushed:  None   Scanned: 2026-12-06 09:24:36
   - line 39: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
   - line 53: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+================================================================================
+[75] https://github.com/ciccionamente/WeExpire  (140 stars)
+File:    https://raw.githubusercontent.com/ciccionamente/WeExpire/HEAD/htdocs/block.php
+Local:   ciccionamente_WeExpire-block.php
+Pushed:  None   Scanned: 2026-12-05 23:53:54
+  - line 24: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 28: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
 [859] https://github.com/Rizwan17/Ecommerce  (140 stars)
@@ -872,15 +948,6 @@ Pushed:  None   Scanned: 2026-12-06 08:54:41
   - line 345: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
   - line 347: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-================================================================================
-[75] https://github.com/ciccionamente/WeExpire  (140 stars)
-File:    https://raw.githubusercontent.com/ciccionamente/WeExpire/HEAD/htdocs/block.php
-Local:   ciccionamente_WeExpire-block.php
-Pushed:  None   Scanned: 2026-12-05 23:53:54
-  - line 24: tainted-sql-string
-    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
-  - line 28: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
 [443] https://github.com/remp2020/remp  (138 stars)
@@ -980,6 +1047,43 @@ Pushed:  None   Scanned: 2026-12-06 00:30:29
   - line 589: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
+[1038] https://github.com/Kevil-hui/BestShell  (112 stars)
+File:    https://raw.githubusercontent.com/Kevil-hui/BestShell/HEAD/best_php_shell.php
+Local:   Kevil-hui_BestShell-best_php_shell.php
+Pushed:  None   Scanned: 2026-12-06 15:19:57
+  - line 587: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 651: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 774: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 865: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1216: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1220: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1232: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1339: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1350: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1360: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1362: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1368: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1370: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1386: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1407: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+  - line 1424: tainted-sql-string
+    User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
+================================================================================
 [19] https://github.com/Burton/Analysis-of-Competing-Hypotheses  (112 stars)
 File:    https://raw.githubusercontent.com/Burton/Analysis-of-Competing-Hypotheses/HEAD/tag.php
 Local:   Burton_Analysis-of-Competing-Hypotheses-tag.php
@@ -1029,4 +1133,4 @@ Pushed:  None   Scanned: 2026-12-06 02:45:16
   - line 35: tainted-sql-string
     User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL st
 ================================================================================
-78 projects with findings
+84 projects with findings

@@ -68,9 +68,7 @@ File: `sast/grep.py`
 PYTHONPATH=$(pwd) uv run sast/grep.py
 ```
 
-3. **Results Analysis**
-
-
+### Results Analysis
 
 ```shell
 # MoreFixes analysis
