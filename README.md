@@ -18,45 +18,65 @@ Please read the instructions carefully before running the program, as incorrect 
 ### Requirements
 
 - Docker and Docker Compose installed and available in your CLI.  
+- uv needs to be installed on the system
 - Pipeline must run either as **root** (recommended for Docker commands), or with Docker accessible to the current user (⚠️ this may reduce security).  
-- CodeQL and Semgrep must be installed.  
+- [Semgrep](https://docs.semgrep.dev/getting-started/quickstart#linux) must be installed.  
 
 ### Instructions
 
-```bash
+```shell
 # Clone repo
-git clone https://github.com/JafarAkhondali/DotDotDefender.git
-cd DotDotDefender
+git clone https://github.com/BlyGuy/SSS_Github_Search.git
+cd SSS_Github_Search
 
 # Configure environment variables
 cp env.example .env
-nano .env 
+nano .env
 
-# Run database image
+# Download MoreFixes database
+wget https://zenodo.org/records/20776007/files/dump-2026-06-20.sql.gz?download=1
+
+# Run database images
 sudo docker-compose up -d
 
-# Set up Python environment 
-python3 -m venv venv
+# get python dependancies
+uv sync
 
-# Below 3 steps must be done for each time you want to run the code
-source ./venv/bin/activate
-export PYTHONPATH=$(pwd)
-pip3 install -r requirements.txt
-
-# Install SemGrep CLI - https://semgrep.dev/docs/cli-reference
+# extract diffs from MoreFixes database
+uv run queries.py --extract_diffs
 ```
 
 ## Usage
 
 This program consists of several components. Each one is designed to run independently, contributing to the overall pipeline:
 
-1. **Scraper**  
-   Searches for specific patterns of vulnerable code using GitHub Code Search feature.  
-   File: `scrapper/recursive-scrapper.py`
+### Scraper  
 
-2. **Static Analysis**  
-   Validates the vulnerability by running **SemGrep** with specific payloads.  
-   File: `sast/grep.py`
+Searches for specific patterns of vulnerable code using GitHub Code Search feature.  
+File: `scrapper/recursive-scrapper.py`
+
+```shell
+PYTHONPATH=$(pwd) uv run scrapper/recursive-scrapper.py
+```
+
+### Static Analysis  
+
+Validates the vulnerability by running **SemGrep** with specific payloads.  
+File: `sast/grep.py`
+
+```shell
+PYTHONPATH=$(pwd) uv run sast/grep.py
+```
 
 3. **Results Analysis**
-   **TODO: document this**
+
+
+
+```shell
+# MoreFixes analysis
+uv run queries.py --extract_diffs
+
+# Pipeline results analysis
+uv run show_findings.py --sort stars
+uv run plot_stars.py
+```

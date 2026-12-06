@@ -12,4 +12,17 @@ services:
       - "3309:3306"
     volumes:
       - ./database/mysql:/var/lib/mysql
+  
+  morefixes_db26:
+    image: postgres:17
+    command: postgres -c 'max_connections=1000'
+    container_name: morefixes_db26
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - ./dump-2026-06-20.sql.gz:/docker-entrypoint-initdb.d/dump-2026-06-20.sql.gz
+
 

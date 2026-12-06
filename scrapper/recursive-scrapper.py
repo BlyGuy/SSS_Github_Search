@@ -42,15 +42,18 @@ MAX_PAGES = 10
 ALLOW_DUPLICATE_WORDS = False
 MIN_GITHUB_STARS = int(os.getenv("MIN_GITHUB_STARS", "200"))
 # BASE_QUERY = '"->exec(" "->prepare("'
-# BASE_QUERY = "mysqli_query _GET"
+# BASE_QUERY = "mysqli_query _REQUEST"
 # BASE_QUERY = "query _REQUEST"
 BASE_QUERIES = [
-    "query _REQUEST",
-    "query _POST",
-    "query _GET",
-    "prepare _REQUEST",
-    "prepare _GET",
-    "prepare _POST",
+    # "query _REQUEST",
+    # "query _POST",
+    # "query _GET",
+    # "prepare _REQUEST",
+    # "prepare _POST",
+    # "prepare _GET",
+    "mysqli_query _REQUEST",
+    "mysqli_query _POST",
+    "mysqli_query _GET",
 ]
 
 
@@ -179,7 +182,7 @@ def search_code(query, lang, page, items):
             time.sleep(sleep_time)
             return search_code(query, lang, page, items)
         
-        items += response.json()["items"]
+        items += response_dict["items"]
 
         rate_limit_remaining = get_rate_limit_remaining(response.headers)
         if rate_limit_remaining <= 1:
@@ -335,7 +338,7 @@ def main():
                 print(f"{term:<25}{score:.2f}")
 
             keywords = keywords[::-1] #start from least likely keyword lol
-            keywords = list(filter(lambda x: x[1] >= 0.401, keywords))
+            keywords = list(filter(lambda x: x[1] >= 0.04, keywords))
             print(len(keywords))
             for i, keyword in enumerate(keywords):
                 print(keyword, i)
