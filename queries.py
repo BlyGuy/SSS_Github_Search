@@ -1,5 +1,5 @@
-import os
 import ast
+import os
 import re
 from collections import Counter
 
@@ -23,8 +23,9 @@ with conn.cursor() as cur:
         "LIMIT 15"
     )
     cur.execute(most_common_cwe_query)
-    for cwe_id in cur.fetchall():
-        print(f"{cwe_id}")
+    print("\nTop 15 CWEs:")
+    for i, cwe_id in enumerate(cur.fetchall()):
+        print(f"({i+1}): {cwe_id}")
     # SQL injection is 4th on the list CWE-89
 
     most_common_lang_query = (
@@ -38,9 +39,11 @@ with conn.cursor() as cur:
         "LIMIT 5"
     )
     cur.execute(most_common_lang_query)
+    print("\n5 most common SQL injection languages:")
+    for i, (lang, count) in enumerate(cur.fetchall()):
+            print(f"({i+1}): {lang} ({count})")
     # MOST ARE IN PHP
 
-    print(cur.fetchall())
     code_patterns = (
         "SELECT mc.method_change_id, mc.name, mc.code "
         "FROM method_change mc "
@@ -65,6 +68,7 @@ with conn.cursor() as cur:
         method_ids.append(method_id)
         count += 1
 
+    # Create diffs for recursive scrapper
     find_diffs = (
         "SELECT DISTINCT fc.file_change_id, fc.diff_parsed "
         "FROM file_change fc "
@@ -108,8 +112,6 @@ with conn.cursor() as cur:
         "_POST": r"\$_POST\b",
         "_REQUEST": r"\$_REQUEST\b",
         "_COOKIE": r"\$_COOKIE\b",
-        "filter_input_GET": r"\bfilter_input\s*\(\s*INPUT_GET\b",
-        "filter_input_POST": r"\bfilter_input\s*\(\s*INPUT_POST\b",
     }
 
     pattern_counts = Counter()
@@ -141,11 +143,11 @@ with conn.cursor() as cur:
     for name, count in sink_counts.most_common():
         print(f"{name:<20} {count}")
 
-    print("\nMost common input sources:")
+    print("Most common input sources:")
     for name, count in input_counts.most_common():
         print(f"{name:<20} {count}")
 
-    print("\nMost common sink/input combinations:")
+    print("Most common sink/input combinations:")
     for (sink, source), count in pattern_counts.most_common(15):
         print(f"{sink:<20} {source:<20} {count}")
 
