@@ -48,15 +48,36 @@ BASE_QUERIES = [
     "query _REQUEST",
     "query _POST",
     "query _GET",
+    "query _COOKIE",
+    "query _SESSION",
     "prepare _REQUEST",
     "prepare _POST",
     "prepare _GET",
+    "prepare _SESSION",
+    "prepare _COOKIE",
+    "mysql_query _REQUEST",
+    "mysql_query _POST",
+    "mysql_query _GET",
+    "mysql_query _SESSION",
+    "mysql_query _COOKIE",
     "mysqli_query _REQUEST",
     "mysqli_query _POST",
     "mysqli_query _GET",
+    "mysqli_query _SESSION",
+    "mysqli_query _COOKIE",
+    "exec _REQUEST",
+    "exec _POST",
+    "exec _GET",
+    "exec _SESSION",
+    "exec _COOKIE",
+    "pg_query _REQUEST",
+    "pg_query _POST",
+    "pg_query _GET",
+    "pg_query _SESSION",
+    "pg_query _COOKIE",
 ]
 
-
+# Regex patterns for PHP code filtering
 _STRING_OR_COMMENT = re.compile(
     r"""("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')"""  # group 1: string literals (kept)
     r"""|(/\*.*?\*/|//[^\n]*|\#[^\n]*)""",  # group 2: comments (removed)
@@ -174,7 +195,7 @@ def search_code(query, lang, page, items):
         # check for new rate-limit API text method
         if "message" in response_dict and response_dict["message"].startswith("try again in "):
             proposed_sleep_time = float(
-                response_dict["message"].removeprefix("try again in ").removesuffix("s")
+                response_dict["message"].removeprefix("try again in ").removesuffix("s").removesuffix("m")
             ) + 2
             header_sleep_time = get_rate_limit_reset_time(response.headers) - time.time() + 2  # Adding 2 seconds buffer
             sleep_time = max(proposed_sleep_time, header_sleep_time)
@@ -241,7 +262,6 @@ def get_next_query(base_query):
         repo = REPO_DETAILS[random.choice(REPOS)]
         download_url = gh_url_to_raw(repo["html_url"])
         content = requests.get(download_url, headers=HEADERS).text
-        regex = r"\b\w+\b"
         l = re.findall(r"\b\w+\b", content)
         for w in l:
             if w not in words:
@@ -337,8 +357,8 @@ def main():
             for term, score in keywords[:30]:
                 print(f"{term:<25}{score:.2f}")
 
-            keywords = keywords[::-1] #start from least likely keyword lol
-            keywords = list(filter(lambda x: x[1] >= 0.04, keywords))
+            # keywords = keywords[::-1] #start from least likely keyword lol
+            keywords = list(filter(lambda x: x[1] >= 77, keywords))
             print(len(keywords))
             for i, keyword in enumerate(keywords):
                 print(keyword, i)
