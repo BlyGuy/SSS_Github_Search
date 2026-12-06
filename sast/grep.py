@@ -1,10 +1,12 @@
 import time
-import dotenv
 import logging
 import os
 import atexit
 import json
+
+import dotenv
 import requests
+
 import utils.database as db
 from utils.enums import (
     PAUSED_SEMGREP_NO_RESULT,
@@ -40,9 +42,7 @@ def pick_lock():
 
 def main():
     while True:
-        proj_id, proj_filename, _, file_github_url = db.fetch_project_at_step(
-            STEP_CLONED
-        )
+        proj_id, _, _, file_github_url = db.fetch_project_at_step(STEP_CLONED)
 
         if proj_id is None or file_github_url is None:
             print("[*] Waiting for new projects ...")
@@ -52,7 +52,7 @@ def main():
         timing_start()
 
         with open(DL_FILE_PATH, "wb") as f:
-            f.write(requests.get(file_github_url).content)
+            f.write(requests.get(str(file_github_url), timeout=10).content)
         exit_code, out, err = runcommand(SEMGREP_CMD.replace("$FILE", DL_FILE_PATH))
 
         logging.info(out)
@@ -61,15 +61,15 @@ def main():
         db.add_timing_to_project(proj_id, "semgrep", timing_finish())
         if exit_code == 0:
             logging.info("Semgrep ran successfully")
-            f = open("/tmp/out.json")
+            f = open("/tmp/out.json", encoding="utf-8")
             stuff = json.load(f)
             f.close()
             if len(stuff["results"]) > 0:
                 db.save_semgrep_output(proj_id, json.dumps(stuff["results"]))
-                logging.info(f"Semgrep found a possible vuln in {proj_id}")
+                logging.info("Semgrep found a possible vuln in %s", str(proj_id))
             else:
                 db.pause_project(proj_id, PAUSED_SEMGREP_NO_RESULT)
-                logging.info(f"Semgrep couldn't find a vuln in {proj_id}")
+                logging.info("Semgrep couldn't find a vuln in %s", str(proj_id))
         else:
             db.pause_project(proj_id, PAUSED_SEMGREP_FAILED)
             logging.info("Semgrep failed")

@@ -87,8 +87,7 @@ with conn.cursor() as cur:
 
     print(f"Wrote {count} methods to {folder}")
 
-    # ----------
-
+    # Finding a good base query
     SQL_SINKS = {
         "mysqli_query": r"\bmysqli_query\s*\(",
         "mysql_query": r"\bmysql_query\s*\(",
@@ -126,7 +125,6 @@ with conn.cursor() as cur:
             for name, pattern in SQL_SINKS.items()
             if re.search(pattern, code, re.IGNORECASE)
         }
-
         inputs = {
             name
             for name, pattern in INPUT_SOURCES.items()
@@ -156,8 +154,7 @@ with conn.cursor() as cur:
 
     # Select the most common combination.
     (best_sink, best_input), best_count = pattern_counts.most_common(1)[0]
-
-    base_query = f'language:php "{best_sink}" {best_input}'
+    base_query = f'{best_sink} {best_input}'
 
     print(f"\nSelected BASE_QUERY: {base_query}")
     print(f"Supporting methods: {best_count}")

@@ -5,14 +5,14 @@ import os
 import random
 import re
 import time
-from itertools import product
 
 import dotenv
 import nltk
 import requests
-import utils.database as db
 from nltk.tokenize import RegexpTokenizer
 from sklearn.feature_extraction.text import TfidfVectorizer
+
+import utils.database as db
 from utils.enums import (
     STEP_CLONING,
     STEP_CLONED,
@@ -154,7 +154,7 @@ def get_rate_limit_reset_time(headers):
 
 def get_repo_details(repo_api_url):
     """Get repository details including the star count."""
-    response = requests.get(repo_api_url, headers=HEADERS)
+    response = requests.get(repo_api_url, headers=HEADERS, timeout=10)
     return response.json()
 
 
@@ -166,7 +166,7 @@ def search_code(query, lang, page, items):
     """Search for code snippets in repositories with pagination."""
     print(f"Parsing page {page}")
     params = {"q": f"language:{lang} {query}", "per_page": PAGE_SIZE, "page": page}
-    response = requests.get(SEARCH_API_URL, headers=HEADERS, params=params)
+    response = requests.get(SEARCH_API_URL, headers=HEADERS, params=params, timeout=10)
     try:
         items += response.json()["items"]
         rate_limit_remaining = get_rate_limit_remaining(response.headers)
@@ -249,7 +249,7 @@ def get_next_query():
 
 
 def save_state():
-    with open("./state.json", "w") as f:
+    with open("./state.json", "w", encoding="utf-8") as f:
         f.write(
             json.dumps(
                 {
@@ -265,7 +265,7 @@ def read_state():
     if not os.path.isfile("./state.json"):
         return
     global REPOS, REPO_DETAILS, TRIED_WORDS
-    with open("./state.json", "r") as f:
+    with open("./state.json", "r", encoding="utf-8") as f:
         r = json.loads(f.read())
         REPOS = r["REPOS"]
         REPO_DETAILS = r["REPO_DETAILS"]
@@ -275,21 +275,21 @@ def read_state():
 def download_file(url, path, proj_id):
     """Download a file from GitHub."""
     db.change_project_step(proj_id, STEP_CLONING)
-    response = requests.get(url, headers=HEADERS)
+    response = requests.get(url, headers=HEADERS, timeout=10)
     if response.status_code == 200:
         try:
             with open(f"./downloads/{path}", "wb") as f:
                 f.write(response.content)
             db.update_filename(proj_id, path)
             db.change_project_step(proj_id, STEP_CLONED)
-            logging.info(f"Successfully downloaded file {path}")
+            logging.info("Successfully downloaded file %s", path)
         except Exception as error:
             db.pause_project(proj_id, PAUSED_CLONE_FS_SAVE_FAILED)
-            logging.error(f"Failed to clone {path} - Error: {error}")
+            logging.error("Failed to clone %s - Error: %s", path, error)
             return
     else:
         db.pause_project(proj_id, PAUSED_HTTP_CLONE_FAILED)
-        logging.info(f"Failed to clone {path}")
+        logging.info("Failed to clone %s", path)
 
 
 def pass_to_db(repo):
@@ -299,7 +299,7 @@ def pass_to_db(repo):
 
     if stars >= MIN_GITHUB_STARS:
         file_path = os.path.basename(repo_details["path"])
-        repo_url = repo_details["repository"]["html_url"]
+        # repo_url = repo_details["repository"]["html_url"]
         name_with_owner = repo_details["repository"]["full_name"]
         filename = make_safe_filename(f"{name_with_owner}-{file_path.split('/')[-1]}")
 
@@ -318,7 +318,11 @@ def main():
     next_query = BASE_QUERY
 
     for lang, extension in LANGS:
+        # compute and print keywords
         keywords = compute_tfidf("./downloads", extension)
+        for term, score in keywords[:30]:
+                print(f"{term:<25}{score:.2f}")
+        
         keywords = keywords[::-1]
         keywords = list(filter(lambda x: x[1] >= 0.401, keywords))
         print(keywords)
@@ -341,7 +345,4 @@ def main():
 
 
 if __name__ == "__main__":
-    keywords = compute_tfidf("downloads", "php")
-    for term, score in keywords[:30]:
-        print(f"{term:<25}{score:.2f}")
     main()
