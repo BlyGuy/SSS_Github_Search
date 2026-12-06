@@ -1,6 +1,7 @@
 import ast
 import os
 import re
+from sys import argv
 from collections import Counter
 
 import psycopg
@@ -44,6 +45,7 @@ with conn.cursor() as cur:
             print(f"({i+1}): {lang} ({count})")
     # MOST ARE IN PHP
 
+    # find vulnerable code patterns
     code_patterns = (
         "SELECT mc.method_change_id, mc.name, mc.code "
         "FROM method_change mc "
@@ -68,28 +70,29 @@ with conn.cursor() as cur:
         method_ids.append(method_id)
         count += 1
 
-    # Create diffs for recursive scrapper
-    find_diffs = (
-        "SELECT DISTINCT fc.file_change_id, fc.diff_parsed "
-        "FROM file_change fc "
-        "JOIN fixes f ON f.hash = fc.hash "
-        "JOIN cwe_classification c ON c.cve_id = f.cve_id "
-        "WHERE c.cwe_id = 'CWE-89' "
-        "AND fc.programming_language = 'PHP' "
-        "AND fc.diff_parsed IS NOT NULL "
-        "AND f.score >= 65"
-    )
+    if "--extract_diffs" in argv:
+        # Create diffs for recursive scrapper
+        find_diffs = (
+            "SELECT DISTINCT fc.file_change_id, fc.diff_parsed "
+            "FROM file_change fc "
+            "JOIN fixes f ON f.hash = fc.hash "
+            "JOIN cwe_classification c ON c.cve_id = f.cve_id "
+            "WHERE c.cwe_id = 'CWE-89' "
+            "AND fc.programming_language = 'PHP' "
+            "AND fc.diff_parsed IS NOT NULL "
+            "AND f.score >= 65"
+        )
 
-    cur.execute(find_diffs)
-    count = 0
-    for file_change_id, diff_parsed in cur:
-        parsed = ast.literal_eval(diff_parsed)
-        file_name = folder + "/" + "diff_" + file_change_id + ".php"
-        with open(file_name, "w", encoding="utf-8") as f:
-            f.writelines(f"{text}\n" for _, text in parsed["deleted"])
-        count += 1
+        cur.execute(find_diffs)
+        count = 0
+        for file_change_id, diff_parsed in cur:
+            parsed = ast.literal_eval(diff_parsed)
+            file_name = folder + "/" + "diff_" + file_change_id + ".php"
+            with open(file_name, "w", encoding="utf-8") as f:
+                f.writelines(f"{text}\n" for _, text in parsed["deleted"])
+            count += 1
 
-    print(f"Wrote {count} methods to {folder}")
+        print(f"Wrote {count} methods to {folder}")
 
     # Finding a good base query
     SQL_SINKS = {
