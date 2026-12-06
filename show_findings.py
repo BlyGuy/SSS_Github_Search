@@ -98,11 +98,11 @@ def main(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--sort")
-    parser.add_argument("--asc")
-    parser.add_argument("--min-stars")
-    parser.add_argument("--limit")
-    parser.add_argument("--csv")
+    parser.add_argument("--sort", choices=["pushed", "updated", "stars"], default="updated", help="sort results on 'stars' count, 'pushed' time or 'updated' time ")
+    parser.add_argument("--asc", action="store_true", help="oldest/lowest first")
+    parser.add_argument("--min-stars", type=int, default=0, help="show results with at least this amount of stars")
+    parser.add_argument("--limit", type=int, default=0, help="limits maximum amount of entries shown; 0 = no limit")
+    parser.add_argument("--csv", metavar="FILE", help="write one row per entry to a CSV file")
     args = parser.parse_args()
     main(args)
 
