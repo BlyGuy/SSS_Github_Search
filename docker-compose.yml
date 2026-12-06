@@ -12,6 +12,7 @@ services:
       - "3309:3306"
     volumes:
       - ./database/mysql:/var/lib/mysql
+      - ./docker-init-scripts/db:/docker-entrypoint-initdb.d:ro
   
   morefixes_db26:
     image: postgres:17
