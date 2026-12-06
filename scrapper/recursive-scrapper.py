@@ -45,12 +45,12 @@ MIN_GITHUB_STARS = int(os.getenv("MIN_GITHUB_STARS", "200"))
 # BASE_QUERY = "mysqli_query _REQUEST"
 # BASE_QUERY = "query _REQUEST"
 BASE_QUERIES = [
-    # "query _REQUEST",
-    # "query _POST",
-    # "query _GET",
-    # "prepare _REQUEST",
-    # "prepare _POST",
-    # "prepare _GET",
+    "query _REQUEST",
+    "query _POST",
+    "query _GET",
+    "prepare _REQUEST",
+    "prepare _POST",
+    "prepare _GET",
     "mysqli_query _REQUEST",
     "mysqli_query _POST",
     "mysqli_query _GET",
