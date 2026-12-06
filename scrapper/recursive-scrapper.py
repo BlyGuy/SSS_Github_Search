@@ -147,7 +147,7 @@ def make_safe_filename(s):
 
 
 def get_rate_limit_reset_time(headers):
-    return int(headers.get("X-RateLimit-Reset", 0))
+    return int(headers.get("x-ratelimit-reset", 0))
 
 
 def get_repo_details(repo_api_url):
@@ -157,7 +157,7 @@ def get_repo_details(repo_api_url):
 
 
 def get_rate_limit_remaining(headers):
-    return int(headers.get("X-RateLimit-Remaining", 0))
+    return int(headers.get("x-ratelimit-remaining", 0))
 
 
 def search_code(query, lang, page, items):
@@ -334,8 +334,8 @@ def main():
             for term, score in keywords[:30]:
                 print(f"{term:<25}{score:.2f}")
 
-            # keywords = keywords[::-1] #start from least likely keyword lol
-            keywords = list(filter(lambda x: x[1] >= 20, keywords))
+            keywords = keywords[::-1] #start from least likely keyword lol
+            keywords = list(filter(lambda x: x[1] >= 0.401, keywords))
             print(len(keywords))
             for i, keyword in enumerate(keywords):
                 print(keyword, i)
